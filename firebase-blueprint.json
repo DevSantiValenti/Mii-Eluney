@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "SiteContent": {
+      "title": "Site Content",
+      "description": "Stores all the dynamic content for the website, including images and text.",
+      "type": "object",
+      "properties": {
+        "heroImage": {
+          "type": "string",
+          "description": "URL of the hero section background image."
+        },
+        "aboutImage": {
+          "type": "string",
+          "description": "URL of the about section image."
+        },
+        "categories": {
+          "type": "array",
+          "description": "List of categories to display.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "image": { "type": "string" }
+            }
+          }
+        },
+        "gallery": {
+          "type": "array",
+          "description": "List of gallery images.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "src": { "type": "string" },
+              "alt": { "type": "string" },
+              "className": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and role information.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      }
+    }
+  },
+  "firestore": {
+    "/content/main": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Singleton document containing the main site content."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles for role-based access control."
+    }
+  }
+}
